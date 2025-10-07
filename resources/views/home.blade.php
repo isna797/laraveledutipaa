@@ -1,85 +1,135 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome | Edutipa</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Cerpen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f7f7ff, #e5e0ff);
+            font-family: 'Poppins', sans-serif;
+        }
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+        /* === Judul Keren === */
+        .judul-wrapper {
+            text-align: center;
+            margin-bottom: 40px;
+        }
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        .judul-ikon {
+            font-size: 48px;
+            animation: bounce 1.5s infinite;
+        }
 
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #ffe6f0, #fff5f9, #ffffff);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
 
-    .card {
-      background: rgba(255, 255, 255, 0.95);
-      border: none;
-      border-radius: 25px;
-      box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
-      padding: 50px;
-      text-align: center;
-      max-width: 550px;
-      width: 90%;
-      backdrop-filter: blur(10px);
-      animation: fadeIn 1s ease-in-out;
-    }
+        .judul-teks {
+            font-weight: 800;
+            font-size: 2.2rem;
+            background: linear-gradient(90deg, #6a11cb, #8e2de2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
 
-    h1 {
-      font-weight: 600;
-      font-size: 2rem;
-      color: #ff4d94;
-      text-shadow: 0 0 8px #ffb6c1;
-      margin-bottom: 15px;
-    }
+        .judul-garis {
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #8e2de2, #6a11cb);
+            border-radius: 10px;
+            margin: 10px auto;
+        }
 
-    p {
-      color: #ff7faa;
-      font-size: 1.05rem;
-      margin-bottom: 35px;
-    }
+        /* === Card dan Tabel === */
+        .card {
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background-color: #fff;
+        }
+        .table thead {
+            background-color: #6a11cb;
+            color: #fff;
+        }
+        .table tbody tr:hover {
+            background-color: #f3e8ff;
+        }
 
-    .btn-edutipa {
-      background: linear-gradient(90deg, #ff80bf, #ff4d94);
-      color: white;
-      border: none;
-      border-radius: 30px;
-      padding: 12px 35px;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      box-shadow: 0 0 12px rgba(255, 120, 160, 0.4);
-      text-decoration: none;
-    }
-
-    .btn-edutipa:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0 25px rgba(255, 120, 160, 0.7);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-  </style>
+        /* === Input Search === */
+        .search-box {
+            width: 300px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            padding: 8px 15px;
+            border: 1px solid #c5b3ff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: #8e2de2;
+            box-shadow: 0 0 8px rgba(142, 45, 226, 0.4);
+        }
+    </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Welcome to Edutipa </h1>
-    <p>Tempat yang penuh inspirasi, semangat, dan warna.  
-       Jadikan setiap langkahmu bermakna bersama Edutipa!</p>
-    <a href="/" class="btn btn-edutipa">Kembali ke Beranda</a>
-  </div>
+    <div class="container mt-5">
+        <div class="card p-5">
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+            <!-- 🎨 Judul -->
+            <div class="judul-wrapper">
+                <div class="judul-ikon">📚</div>
+                <div class="judul-teks">Daftar Cerpen Indonesia</div>
+                <div class="judul-garis"></div>
+            </div>
+
+            <!-- 🔍 Kolom Pencarian -->
+            <div class="d-flex justify-content-center">
+                <input type="text" id="searchInput" class="search-box" placeholder="Cari cerpen...">
+            </div>
+
+            <!-- 📖 Tabel Data -->
+            <table class="table table-bordered table-striped text-center align-middle" id="cerpenTable">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Judul Cerpen</th>
+                        <th>Penulis</th>
+                        <th>Tahun Terbit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($buku as $index => $item)
+                        <tr>
+                            <td>{{ $index + 1 }}</td>
+                            <td>{{ $item['judul'] }}</td>
+                            <td>{{ $item['penulis'] }}</td>
+                            <td>{{ $item['tahun'] }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 🔎 Script Searching -->
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const table = document.getElementById('cerpenTable');
+        const rows = table.getElementsByTagName('tr');
+
+        searchInput.addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            }
+        });
+    </script>
 </body>
 </html>
